@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reiseplaner – Ideen sammeln &amp; Reisen organisieren</title>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- FullCalendar core and plugins -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" />
+  <!-- Leaflet styles -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1 class="site-title">Reiseplaner</h1>
+    <p class="tagline">Ideen sammeln, Termine planen, Orte entdecken</p>
+  </header>
+  <main class="container">
+    <!-- Sidebar: Region selection, suggestions and idea list -->
+    <section class="sidebar">
+      <h2>Planungsoptionen</h2>
+      <label for="region-select" class="region-label">Region auswählen:</label>
+      <select id="region-select" class="region-select">
+        <option value="Stuttgart">Stuttgart</option>
+        <option value="Berlin">Berlin</option>
+        <option value="München">München</option>
+      </select>
+      <div id="suggestions" class="suggestions">
+        <!-- Region‑specific suggestions are injected here -->
+      </div>
+      <hr />
+      <h3>Eigene Ideen hinzufügen</h3>
+      <form id="add-idea-form" class="add-form">
+        <input type="text" name="title" placeholder="Titel der Idee" required />
+        <textarea name="description" placeholder="Beschreibung (optional)"></textarea>
+        <div class="coords">
+          <input type="number" step="any" name="lat" placeholder="Breitengrad (optional)" />
+          <input type="number" step="any" name="lng" placeholder="Längengrad (optional)" />
+        </div>
+        <button type="submit" class="btn">Zur Liste hinzufügen</button>
+      </form>
+      <hr />
+      <h3>Ideensammlung</h3>
+      <p class="small-text">Ziehen Sie Elemente in den Kalender, um sie zu terminieren.</p>
+      <div id="idea-list" class="idea-list">
+        <!-- User‑added ideas and suggestions appear here and can be dragged onto the calendar -->
+      </div>
+    </section>
+    <!-- Calendar container -->
+    <section class="calendar-section">
+      <div id="calendar"></div>
+    </section>
+    <!-- Map container -->
+    <section class="map-section">
+      <div id="map"></div>
+    </section>
+  </main>
+  <footer class="footer">
+    <p>&copy; 2025 Reiseplaner – Eine Beispielanwendung zur Reiseorganisation</p>
+  </footer>
+  <!-- FullCalendar JS -->
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+  <script src="https://unpkg.com/@fullcalendar/interaction@6.1.8/index.global.min.js"></script>
+  <script src="https://unpkg.com/@fullcalendar/daygrid@6.1.8/index.global.min.js"></script>
+  <script src="https://unpkg.com/@fullcalendar/timegrid@6.1.8/index.global.min.js"></script>
+  <script src="https://unpkg.com/@fullcalendar/list@6.1.8/index.global.min.js"></script>
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- Custom script -->
+  <script src="script.js"></script>
+</body>
+</html>
